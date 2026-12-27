@@ -1,5 +1,14 @@
 #!/bin/sh
 
+# NOTICE: vestauth is now an archived project.
+#
+# New agents and tools can no longer register with the hosted service at
+# api.vestauth.com. Existing agents still work for now, but the hosted service
+# will be turned off in the future. You can still install vestauth and use it
+# with your own server.
+#
+# more info: https://vestauth.com
+
 set -e
 OS=""
 ARCH=""
@@ -73,6 +82,12 @@ usage() {
   echo "Commands:"
   echo "  install           install vestauth"
   echo "  help              display help"
+}
+
+# notice --------------------------------
+notice() {
+  echo "[NOTICE] vestauth is now an archived project. new agents and tools can no longer register at api.vestauth.com" >&2
+  echo "? existing agents still work for now. more info [https://vestauth.com]" >&2
 }
 
 # machine checks ------------------------
@@ -419,6 +434,8 @@ run() {
       ;;
     esac
   done
+
+  notice
 
   # machine checks
   is_version_valid
